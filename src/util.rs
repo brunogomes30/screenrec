@@ -40,3 +40,16 @@ pub fn from_wide(buf: &[u16]) -> String {
 pub fn print_json<T: Serialize>(value: &T) {
     println!("{}", serde_json::to_string_pretty(value).unwrap_or_else(|_| "null".into()));
 }
+
+/// Keep a screenrec overlay window (Stop pill, corner marks, toasts) out of every screen capture,
+/// including screenrec's own video. `SCREENREC_CAPTURE_OVERLAYS=1` leaves them capturable, for
+/// recording demo videos of screenrec itself with another recorder.
+pub fn exclude_from_capture(hwnd: windows::Win32::Foundation::HWND) {
+    if std::env::var("SCREENREC_CAPTURE_OVERLAYS").is_ok_and(|v| v == "1") {
+        return;
+    }
+    unsafe {
+        use windows::Win32::UI::WindowsAndMessaging::{SetWindowDisplayAffinity, WDA_EXCLUDEFROMCAPTURE};
+        let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
+    }
+}

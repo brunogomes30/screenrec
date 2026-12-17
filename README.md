@@ -27,9 +27,20 @@ Intel), so recording barely touches the CPU.
 - **Bonus data**: every keyboard/mouse/controller input and CPU/RAM/GPU use, logged on the same
   clock as the video.
 
-## Get it
+## Install
 
-Requires Windows 10 (2004) or later; Windows 11 recommended.
+**[Download screenrec-setup.exe](https://github.com/brunogomes30/screenrec/releases/latest)** and run
+it. No admin rights are needed, and nothing else needs to be installed. A portable zip is on the
+same page.
+
+Requires Windows 10 (2004) or later; Windows 11 recommended. The installer isn't code-signed yet,
+so Windows SmartScreen may warn you: click **More info → Run anyway**.
+
+Then click the tray icon to record. Right-click it to pick the monitor, frame rate, quality and
+codec, or to start with Windows.
+
+<details>
+<summary>Build from source</summary>
 
 ```powershell
 git clone https://github.com/brunogomes30/screenrec
@@ -38,7 +49,9 @@ cargo build --release
 .\target\release\screenrec-tray.exe
 ```
 
-Right-click the icon to pick the monitor, frame rate, quality and codec, or to start with Windows.
+The installer is built with [Inno Setup](https://jrsoftware.org/isinfo.php):
+`ISCC installer\screenrec.iss` → `dist\`.
+</details>
 
 ## Command line
 

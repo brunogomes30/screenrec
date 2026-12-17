@@ -220,7 +220,7 @@ fn make_corners(mon: &Monitor) -> Result<Vec<Corner>> {
                 class, w!("screenrec - recording"), WS_POPUP,
                 x, y, len, len, None, None, Some(hinst.into()), None,
             )?;
-            let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
+            crate::util::exclude_from_capture(hwnd);
             let bmi = BITMAPINFO {
                 bmiHeader: BITMAPINFOHEADER {
                     biSize: std::mem::size_of::<BITMAPINFOHEADER>() as u32,
@@ -345,7 +345,7 @@ fn create_button(mon: &Monitor, t0: i64, clicked: Arc<AtomicBool>, saving: Arc<A
             None, None, Some(hinst.into()), None,
         )?;
         // Keep it out of every capture, including our own video.
-        let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
+        crate::util::exclude_from_capture(hwnd);
 
         // 32-bit top-down DIB that Direct2D renders into; UpdateLayeredWindow composites it.
         let screen = GetDC(None);

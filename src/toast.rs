@@ -292,7 +292,7 @@ fn create() -> Result<Toast> {
             class, w!("screenrec"), WS_POPUP,
             0, 0, 1, 1, None, None, Some(hinst.into()), None,
         )?;
-        let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
+        crate::util::exclude_from_capture(hwnd);
 
         let hmon = MonitorFromPoint(POINT { x: 0, y: 0 }, MONITOR_DEFAULTTOPRIMARY);
         let (mut dx, mut dy) = (96u32, 96u32);

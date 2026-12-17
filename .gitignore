@@ -1,4 +1,5 @@
 /target
 /recordings
+/dist
 __pycache__/
 .claude/settings.local.json
